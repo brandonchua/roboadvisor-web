@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local model portfolio data and credentials
+PORTAL_CREDENTIALS.txt
+*.bak
+*.db*
+*.sqlite*
+*.zip
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
