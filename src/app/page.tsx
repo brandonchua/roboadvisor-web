@@ -42,23 +42,8 @@ export default function Home() {
           <div className={s.navLinks}>
             <a href="#markets">Markets</a>
             <a href="#robo">RoboAdvisor</a>
-            {portalEnabled ? (
-              <details className={s.memberPicker}>
-                <summary className={s.pill}>Member sign in</summary>
-                <div className={s.memberLinks}>
-                  <a href={`${CHARTS}/login`}>
-                    Waveform charts
-                    <small>Five markets · Member access</small>
-                  </a>
-                  <a href="/portal">
-                    Model portfolio &amp; research
-                    <small>Internal · Paper execution tracker</small>
-                  </a>
-                </div>
-              </details>
-            ) : (
-              <a href={`${CHARTS}/login`} className={s.pill}>Member sign in</a>
-            )}
+            {portalEnabled && <a href="/portal">Model Portal</a>}
+            <a href={`${CHARTS}/login`} className={s.pill}>Member sign in</a>
           </div>
         </nav>
 
@@ -132,14 +117,7 @@ export default function Home() {
             <h2 id="join-h" className={s.joinH}>Access is by invitation.</h2>
             <p className={s.joinP}>Ask the FinCow admin for an account. Then sign in with your email to open all five charts.</p>
           </div>
-          {portalEnabled ? (
-            <div className={s.ctaRow}>
-              <a href={`${CHARTS}/login`} className={s.btnGold}>Sign in to charts</a>
-              <a href="/portal" className={s.btnGhost}>Model portfolio</a>
-            </div>
-          ) : (
-            <a href={`${CHARTS}/login`} className={s.btnGold}>Member sign in</a>
-          )}
+          <a href={`${CHARTS}/login`} className={s.btnGold}>Member sign in</a>
         </div>
       </section>
 
@@ -150,8 +128,8 @@ export default function Home() {
             <span>© 2026 FinCow</span>
           </div>
           <div className={s.footLinks}>
-            <a href={`${CHARTS}/login`}>{portalEnabled ? 'Chart sign in' : 'Member sign in'}</a>
-            {portalEnabled && <a href="/portal">Model portfolio</a>}
+            <a href={`${CHARTS}/login`}>Member sign in</a>
+            {portalEnabled && <a href="/portal">Model Portal</a>}
             <Link href="/questionnaire">RoboAdvisor</Link>
             <Link href="/about">About</Link>
           </div>

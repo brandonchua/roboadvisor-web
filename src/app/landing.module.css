@@ -23,17 +23,7 @@
 .brand span { font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: -0.01em; }
 .navLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 15px; font-weight: 500; }
 .navLinks a { color: #fff !important; padding: 10px 0; }
-.navLinks .pill { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 18px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.55); font-weight: 600; }
-.memberPicker { position: relative; margin-left: auto; }
-.memberPicker summary { cursor: pointer; list-style: none; gap: 12px; }
-.memberPicker summary::-webkit-details-marker { display: none; }
-.memberPicker summary::after { content: ''; width: 8px; height: 8px; border-right: 2px solid; border-bottom: 2px solid; transform: translateY(-2px) rotate(45deg); }
-.memberPicker[open] summary::after { transform: translateY(2px) rotate(225deg); }
-.memberPicker summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-.memberLinks { position: absolute; right: 0; top: calc(100% + 10px); z-index: 2; width: min(290px, calc(100vw - 48px)); padding: 8px; background: #fff; border-radius: 16px; box-shadow: 0 14px 40px rgba(16,36,26,.24); }
-.memberLinks a { display: grid; gap: 3px; color: var(--ink) !important; padding: 12px; border-radius: 10px; font-weight: 600; }
-.memberLinks a:hover, .memberLinks a:focus-visible { background: var(--ground); }
-.memberLinks small { color: var(--muted); font-weight: 400; }
+.navLinks a.pill { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 18px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.55); font-weight: 600; }
 
 .heroBody { padding: 96px 24px 168px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
 .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #f5d27a; }

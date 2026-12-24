@@ -1,7 +1,13 @@
 // Only forward member cookies and the ingest authorization header to a known origin.
-const configuredOrigin = process.env.FINCOW_PORTAL_ORIGIN?.trim();
-const portalOrigin = configuredOrigin?.replace(/\/$/, '');
-if (configuredOrigin && portalOrigin !== 'https://portal.fincow.com' &&
+const canonicalPortal = 'https://portal.fincow.com';
+const configuredOrigin = process.env.FINCOW_PORTAL_ORIGIN?.trim().replace(/\/+$/, '');
+// A production rewrite to the apex or www would proxy the request back to itself.
+const pointsToWebsite = configuredOrigin === 'https://fincow.com' ||
+  configuredOrigin === 'https://www.fincow.com';
+const portalOrigin = process.env.VERCEL_ENV === 'production' && pointsToWebsite
+  ? canonicalPortal
+  : configuredOrigin;
+if (portalOrigin && portalOrigin !== canonicalPortal &&
     !(portalOrigin === 'http://127.0.0.1:8826' && !process.env.VERCEL)) {
   throw new Error('Unsupported FINCOW_PORTAL_ORIGIN');
 }
